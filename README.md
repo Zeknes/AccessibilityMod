@@ -1,0 +1,42 @@
+# Accessibility Mod
+
+面向 LSPosed 的辅助功能模块，适配 Android 15–17 的 Enhanced Confirmation Mode。
+
+## 功能
+
+- 对所有应用解除辅助功能的“受限设置”限制，不硬编码包名。
+- 不自动开启任何服务，仍需用户手动授权。
+- 应用被强制停止时，保留已授权的辅助功能服务及快捷方式。
+- 下次打开应用时重新连接服务；强停本身仍会正常结束应用进程。
+- 用户主动关闭授权或卸载应用时，不恢复授权。
+
+## 安装
+
+1. 安装 `app/build/outputs/apk/debug/app-debug.apk`。
+2. 在 KernelSU 中确认 Zygisk 与 LSPosed 已启用。
+3. 在 LSPosed 的“模块”中启用 **Accessibility Mod**，作用域选择 **系统框架**（`system`）。
+4. 在 KernelSU/Magisk 管理器中选择 **Soft reboot** 加载模块，然后在系统设置中手动开启目标应用的辅助功能。PMX110 的 Root 是临时的，禁止执行 `adb reboot`。
+
+## 构建
+
+需要 Android SDK 37、Build Tools 37.0.0 和 JDK 17 或更新版本。
+
+```bash
+./gradlew assembleDebug
+```
+
+产物：`app/build/outputs/apk/debug/app-debug.apk`。
+
+## 验证
+
+```bash
+adb shell settings get secure enabled_accessibility_services
+adb shell am force-stop PACKAGE_NAME
+adb shell settings get secure enabled_accessibility_services
+adb shell monkey -p PACKAGE_NAME -c android.intent.category.LAUNCHER 1
+adb shell dumpsys accessibility
+```
+
+强停前后的 `enabled_accessibility_services` 都应保留目标组件；重新打开应用后，`dumpsys accessibility` 中应看到服务重新绑定。LSPosed 日志标签为 `AccessibilityMod`。
+
+实现参考了 [OneUI-Mods/accessibility-keeper](https://github.com/OneUI-Mods/accessibility-keeper) 的强停保留与重新连接思路，并改为传统 LSPosed 模块入口及本机 Android 17 的 ECM Hook。
