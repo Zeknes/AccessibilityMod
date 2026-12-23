@@ -7,7 +7,7 @@
 - 对所有应用解除辅助功能的“受限设置”限制，不硬编码包名。
 - 不自动开启任何服务，仍需用户手动授权。
 - 应用被强制停止时，保留已授权的辅助功能服务及快捷方式。
-- 下次打开应用时重新连接服务；强停本身仍会正常结束应用进程。
+- 强停后自动重新连接服务，并清理旧连接的崩溃状态。
 - 用户主动关闭授权或卸载应用时，不恢复授权。
 
 ## 安装
@@ -37,6 +37,6 @@ adb shell monkey -p PACKAGE_NAME -c android.intent.category.LAUNCHER 1
 adb shell dumpsys accessibility
 ```
 
-强停前后的 `enabled_accessibility_services` 都应保留目标组件；重新打开应用后，`dumpsys accessibility` 中应看到服务重新绑定。LSPosed 日志标签为 `AccessibilityMod`。
+强停前后的 `enabled_accessibility_services` 都应保留目标组件；强停后数秒内，`dumpsys accessibility` 应重新出现目标服务，且 `Binding services` 与 `Crashed services` 不再包含该组件。若服务起初未运行，先启动应用完成一次绑定。LSPosed 日志标签为 `AccessibilityMod`。
 
 实现参考了 [OneUI-Mods/accessibility-keeper](https://github.com/OneUI-Mods/accessibility-keeper) 的强停保留与重新连接思路，并改为传统 LSPosed 模块入口及本机 Android 17 的 ECM Hook。

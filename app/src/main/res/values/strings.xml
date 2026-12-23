@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Accessibility Mod</string>
     <string name="module_description">解除辅助功能受限设置，并在应用强停后保留已授权的辅助功能</string>
-    <string name="activity_text">Accessibility Mod 已安装。\n\n在 LSPosed 中启用本模块，将作用域设为“系统框架”，然后使用 Magisk 软重启（不要 adb reboot）。\n\n模块不会自动开启辅助功能；已授权的服务在强停后保留，并在下次打开应用时重新连接。</string>
+    <string name="activity_text">Accessibility Mod 已安装。\n\n在 LSPosed 中启用本模块，将作用域设为“系统框架”，然后使用 Magisk 软重启（不要 adb reboot）。\n\n模块不会自动开启辅助功能；已授权的服务在强停后保留并自动重新连接。</string>
 </resources>
