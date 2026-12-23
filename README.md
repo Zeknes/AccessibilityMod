@@ -15,7 +15,9 @@
 1. 安装 `app/build/outputs/apk/debug/app-debug.apk`。
 2. 在 KernelSU 中确认 Zygisk 与 LSPosed 已启用。
 3. 在 LSPosed 的“模块”中启用 **Accessibility Mod**，作用域选择 **系统框架**（`system`）。
-4. 在 KernelSU/Magisk 管理器中选择 **Soft reboot** 加载模块，然后在系统设置中手动开启目标应用的辅助功能。PMX110 的 Root 是临时的，禁止执行 `adb reboot`。
+4. 在系统设置中手动开启目标应用的辅助功能。
+
+本模块为纯 LSPosed 模块，没有桌面入口和界面，安装后无法直接打开。
 
 ## 构建
 
@@ -33,7 +35,6 @@
 adb shell settings get secure enabled_accessibility_services
 adb shell am force-stop PACKAGE_NAME
 adb shell settings get secure enabled_accessibility_services
-adb shell monkey -p PACKAGE_NAME -c android.intent.category.LAUNCHER 1
 adb shell dumpsys accessibility
 ```
 
