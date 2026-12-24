@@ -8,6 +8,10 @@ public final class XposedHelpers {
         return null;
     }
 
+    public static Class<?> findClassIfExists(String className, ClassLoader classLoader) {
+        return null;
+    }
+
     public static XC_MethodHook.Unhook findAndHookMethod(
             String className,
             ClassLoader classLoader,

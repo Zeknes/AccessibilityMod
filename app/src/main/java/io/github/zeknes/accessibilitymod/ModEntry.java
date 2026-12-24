@@ -26,5 +26,12 @@ public final class ModEntry implements IXposedHookLoadPackage {
             XposedBridge.log(TAG + ": accessibility force-stop hook failed");
             XposedBridge.log(throwable);
         }
+
+        try {
+            ColorOsHooks.install(lpparam.classLoader);
+        } catch (Throwable throwable) {
+            XposedBridge.log(TAG + ": ColorOS boot cleanup hook failed");
+            XposedBridge.log(throwable);
+        }
     }
 }

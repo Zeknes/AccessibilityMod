@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Accessibility Mod</string>
-    <string name="module_description">解除辅助功能受限设置，并在应用强停后保留已授权的辅助功能</string>
+    <string name="module_description">解除辅助功能受限设置，并在应用强停和系统重启后保留已授权的辅助功能</string>
 </resources>
